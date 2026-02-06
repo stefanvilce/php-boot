@@ -1,0 +1,41 @@
+# ==========================
+# 1 Blochează accesul la codul intern
+# ==========================
+<IfModule mod_rewrite.c>
+    RewriteRule ^(app|config|vendor)/ - [F,L,NC]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    <FilesMatch "^(app|config|vendor)">
+        Order Allow,Deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# ==========================
+# 2️ Redirecționează tot ce nu e fișier/dir către index.php
+# ==========================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Dacă nu există fișier/director, trimite la index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# ==========================
+# 3️ Setări suplimentare de securitate
+# ==========================
+# Dezactivează listarea folderelor
+Options -Indexes
+
+# Blochează accesul la fișiere sensibile
+<FilesMatch "^(\.env|\.htaccess|composer\.json|composer\.lock)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Setare charset
+AddDefaultCharset UTF-8

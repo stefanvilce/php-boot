@@ -1,0 +1,13 @@
+{
+	"name" : "vendor/phpboot",
+	"description" : "The project php/boot",
+	"type" : "project",
+	"authors" : [{
+			"name" : "Stefan Vilceloiu"
+		}
+	],
+	"minimum-stability" : "beta",
+	"autoload": {
+	    "psr-4": { "App\\": "App/" }
+	}
+}
